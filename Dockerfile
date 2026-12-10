@@ -1,4 +1,4 @@
-FROM python:3.10-slim-bookworm AS model
+FROM python:3.13-slim-bookworm AS model
 
 ARG PIP_INDEX_URL=https://pypi.org/simple
 ARG PIP_TRUSTED_HOST=pypi.org
@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" --trusted-host "${
     && if [ -f /model-input/icon_detect.pt ]; then cp /model-input/icon_detect.pt /models/icon_detect.pt; fi \
     && python /download/download_model.py --output /models/icon_detect.pt
 
-FROM python:3.10-slim-bookworm AS runtime
+FROM python:3.13-slim-bookworm AS runtime
 
 ARG PIP_INDEX_URL=https://pypi.org/simple
 ARG PIP_TRUSTED_HOST=pypi.org
